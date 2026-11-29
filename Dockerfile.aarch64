@@ -10,12 +10,12 @@ ARG NZBGET_RELEASE
 RUN \
   echo "**** install build packages ****" && \
   apk add \
-    boost-dev \
     build-base \
     cmake \
     git \
     libxml2-dev \
     libxslt-dev \
+    linux-headers \
     ncurses-dev \
     openssl-dev && \
   echo "**** build nzbget ****" && \
@@ -29,7 +29,7 @@ RUN \
   git checkout ${NZBGET_RELEASE} && \
   mkdir -p build && \
   cd build && \
-  cmake .. -DCMAKE_INSTALL_PREFIX=/app/nzbget && \
+  cmake .. -DCMAKE_INSTALL_PREFIX=/app/nzbget -DBUILD_BOOST_FROM_SOURCE=ON && \
   cmake --build . -j 2 && \
   cmake --build . --target install-conf && \
   cmake --install . && \
@@ -73,8 +73,6 @@ RUN \
   echo "**** install packages ****" && \
   apk add --no-cache \
     7zip \
-    boost1.84-filesystem \
-    boost1.84-json \
     libxml2 \
     libxslt \
     openssl \
